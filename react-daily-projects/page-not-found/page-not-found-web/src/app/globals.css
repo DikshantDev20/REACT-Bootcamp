@@ -1,0 +1,465 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===============================
+   Page Not Found 1 - Container
+================================ */
+.page-not-found-1 {
+  width: 100vw;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  /* background: radial-gradient(ellipse at 60% 30%, #1a0933 0%, #0b0020 55%, #030008 100%); */
+  background: #5c5757;
+}
+
+/* ===============================
+   Background Dot Grid
+================================ */
+.page-not-found-1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  /* background-image: radial-gradient(circle, #a78bfa 1px, transparent 1px); */
+  background-size: 48px 48px;
+}
+
+/* ===============================
+   Content Wrapper
+================================ */
+.page-not-found-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-left: 24px;
+  padding-right: 24px;
+  user-select: none;
+}
+
+/* ===============================
+   Animated Background Clip
+================================ */
+@keyframes pnf1 {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.pnf1-clip {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pnf1 70s linear infinite;
+  background-size: 200% auto;
+  display: inline-block;
+}
+
+/* ===============================
+   404 Text
+================================ */
+.page-not-found-404 {
+  font-weight: 900;
+  line-height: 1;
+  font-size: clamp(6.5rem, 22vw, 16rem);
+}
+
+/* ===============================
+   Title Text
+================================ */
+.page-not-found-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-size: clamp(1rem, 3.5vw, 2.5rem);
+  letter-spacing: 0.35em;
+}
+
+/* ===============================
+   Divider Line
+================================ */
+.page-not-found-divider {
+  width: 128px;
+  height: 1px;
+  margin-top: 32px;
+  background: linear-gradient(to right, transparent, rgba(58, 58, 58, 0.7), transparent);
+}
+
+/* ===============================
+   Subtitle Text
+================================ */
+.page-not-found-subtitle {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(21, 19, 22, 0.6);
+}
+
+/* ===============================
+   Button Link
+================================ */
+.page-not-found-a {
+  margin-top: 40px;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(35, 33, 35, 0.4);
+  color: #f0e9f2;
+  text-decoration: none;
+  background-color: #0a0a0a;
+  transition: all 0.3s ease;
+  /* background: #0a0a0a; */
+}
+
+/* =============================================================== */
+/* -------------------- PAGE NOT FOUND - 2 ----------------------- */
+/* =============================================================== *//* Root section */
+.page-not-found-2 {
+  width: 100vw;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #020e1a 0%, #041e2e 40%, #062840 70%, #0c3349 100%);
+  font-family: sans-serif;
+}
+
+/* Animated text clipping */
+.page-not-found-2-clip {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pnf2 55s linear infinite;
+  background-size: 200% auto;
+  display: inline-block;
+}
+
+/* 404 big text */
+.page-not-found-2-404 {
+  font-weight: 900;
+  line-height: 1;
+  font-size: clamp(6.5rem, 22vw, 16rem);
+}
+
+/* Title text */
+.page-not-found-2-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 3.5vw, 2.5rem);
+  letter-spacing: 0.3em;
+}
+
+/* Wave overlay */
+.page-not-found-2-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.08) 30%,
+    rgba(6, 182, 212, 0.15) 50%,
+    rgba(34, 211, 238, 0.08) 70%,
+    transparent 100%
+  );
+  animation: pnf2-sweep 8s ease-in-out infinite alternate;
+}
+
+/* Scan lines */
+.page-not-found-2-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    #67e8f9 0px,
+    transparent 1px,
+    transparent 4px
+  );
+  background-size: 100% 5px;
+}
+
+/* Content container */
+.page-not-found-2-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  user-select: none;
+  padding: 0 1.5rem;
+}
+
+/* Divider */
+.page-not-found-2-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.page-not-found-2-line {
+  width: 5rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.6));
+}
+
+.page-not-found-2-line.reverse {
+  background: linear-gradient(to left, transparent, rgba(6, 182, 212, 0.6));
+}
+
+.page-not-found-2-divider-text {
+  color: rgba(34, 211, 238, 0.5);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Sub text */
+.page-not-found-2-subtext {
+  color: rgba(148, 163, 184, 0.5);
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+}
+
+/* Button */
+.page-not-found-2-btn {
+  margin-top: 2.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: #67e8f9;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.page-not-found-2-btn:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+  background: rgba(8, 47, 73, 0.4);
+}
+
+/* Animations */
+@keyframes pnf2 {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pnf2-sweep {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
+
+/* =============================================================== */
+/* -------------------- PAGE NOT FOUND - 4 ----------------------- */
+/* =============================================================== *//*/* Root container */
+.page-not-found-4 {
+  width: 100vw;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 30% 70%,
+    #012210 0%,
+    #010e07 50%,
+    #000a04 100%
+  );
+  font-family: sans-serif;
+}
+
+/* Bottom mist layer */
+.page-not-found-4-mist {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 33%;
+  pointer-events: none;
+  opacity: 0.3;
+  background: linear-gradient(
+    to top,
+    rgba(16, 185, 129, 0.15),
+    transparent
+  );
+}
+
+/* Floating glowing blobs */
+.page-not-found-4-blobs {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image: radial-gradient(
+    ellipse 80px 120px,
+    rgba(52, 211, 153, 0.6) 0%,
+    transparent 100%
+  );
+  background-size: 120px 160px;
+}
+
+/* Content container */
+.page-not-found-4-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  user-select: none;
+  padding: 0 1.5rem;
+}
+
+/* Floating animation */
+.page-not-found-4-float {
+  animation: pnf4-float 6s ease-in-out infinite;
+}
+
+/* Text clipping */
+.page-not-found-4-clip {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pnf4 80s linear infinite;
+  background-size: 200% auto;
+  display: inline-block;
+}
+
+/* 404 text */
+.page-not-found-4-404 {
+  font-weight: 900;
+  line-height: 1;
+  font-size: clamp(6.5rem, 22vw, 16rem);
+}
+
+/* Title */
+.page-not-found-4-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 3.5vw, 2.5rem);
+  letter-spacing: 0.3em;
+}
+
+/* Divider */
+.page-not-found-4-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.page-not-found-4-line {
+  width: 4rem;
+  height: 1px;
+  background: rgba(4, 120, 87, 0.4);
+}
+
+.page-not-found-4-icon {
+  font-size: 1.2rem;
+  color: rgba(6, 95, 70, 0.6);
+}
+
+.page-not-found-4-divider-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(52, 211, 153, 0.4);
+}
+
+/* Subtext */
+.page-not-found-4-subtext {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(6, 78, 59, 0.6);
+}
+
+/* Button */
+.page-not-found-4-btn {
+  margin-top: 2.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  color: #34d399;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.page-not-found-4-btn:hover {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(2, 44, 34, 0.4);
+}
+
+/* Animations */
+@keyframes pnf4 {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pnf4-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
