@@ -4,7 +4,7 @@ function App() {
 
   return (
     <>
-    <div className="bg-black text-white relative min-h-screen w-full border-2 border-white">
+    <div className="relative min-h-screen w-full overflow-visible bg-black text-white">
     <HookPage />
     </div>
     </>
