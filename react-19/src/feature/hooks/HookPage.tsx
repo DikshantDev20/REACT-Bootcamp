@@ -1,4 +1,5 @@
-import { UseActionStateHook } from "./UseActionStateHook"
+import { UseActionStateHook } from "./useActionStateHook/UseActionStateHook"
+import Checkout from "./useActionStateHook/Checkout"
 import reactLogo from "../../../public/logo_dark.svg"
 
 export const HookPage = () => {
@@ -17,8 +18,10 @@ export const HookPage = () => {
     {/* useActionState Hook */}
     <UseActionStateHook/>
 
-    <hr className="border-white border-1 my-4 w-[95%] "/>
-    
+    <hr className="my-6 w-[95%] border-white" />
+
+    <Checkout />
+
     </div>
     </>
   )

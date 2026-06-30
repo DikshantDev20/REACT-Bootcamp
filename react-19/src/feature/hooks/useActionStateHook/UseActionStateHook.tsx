@@ -1,5 +1,5 @@
 import { useActionState } from "react";
-import { HookNotesPanel } from "./HookNotesPanel";
+import { HookNotesPanel } from "../HookNotesPanel";
 
 type LoginState = {
   data: {
