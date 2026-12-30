@@ -9,7 +9,6 @@ export async function proxy(request: NextRequest) {
    const {nextUrl} = request;
 
   const session = await auth();
-  return NextResponse.redirect(new URL("/product/p1/checkout", request.url));
 
   const isAuthenticated = !!session?.user;
   console.log(isAuthenticated, nextUrl.pathname);

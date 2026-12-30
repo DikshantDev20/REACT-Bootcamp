@@ -159,9 +159,8 @@ const Home = () =>{
   return(
     <>
     {/* <BgGradientLayout/> */}
-    {/* <ButtonGradientLayout/>
-  */}
-  <TextGradientLayout/>
+      {/* <ButtonGradientLayout/> */}
+  {/*<TextGradientLayout/> */}
     </>
   )
 }

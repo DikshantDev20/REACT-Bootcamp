@@ -7,27 +7,27 @@ import { authConfig } from "@/auth.config";
 import { jwtDecode } from "jwt-decode";
 
 
-async function refreshAccessToken(token){
-    try{
-       const res  = await fetch(`${process.env.NEXTAUTH_URL}/api/auth/refresh`, {
-            headers:{
-                'Authorization': `Bearer ${token.refreshToken}`,
-            }        
-       })
+async function refreshAccessToken(token: Record<string, unknown>) {
+    try {
+       const res = await fetch(`${process.env.NEXTAUTH_URL}/api/auth/refresh`, {
+            headers: {
+                Authorization: `Bearer ${token.refreshToken}`,
+            },
+       });
        const newTokens = await res.json();
-       if(!res.ok){
-        throw new Error('Refresh access token failed');
+       if (!res.ok) {
+        throw new Error("Refresh access token failed");
        }
-       console.log('In refreshAccessToken - data is', newTokens);
+       console.log("In refreshAccessToken - data is", newTokens);
 
-       return(
+       return {
             ...token,
-            accessToken : newTokens.accessToken,
-            refreshToken : newTokens.refreshToken ?? token.refreshToken,
-       )
-    }
-    catch(error){
-        console.error('Error in refreshAccessToken', error);
+            accessToken: newTokens.accessToken,
+            refreshToken: newTokens.refreshToken ?? token.refreshToken,
+       };
+    } catch (error) {
+        console.error("Error in refreshAccessToken", error);
+        return { ...token, error: "RefreshAccessTokenError" };
     }
 }
 
@@ -101,56 +101,69 @@ export const {
             },
         }),
     ],
-    callbacks:{
-        jwt: async ({ token,account, user })=> {
-            console.log('In jwt callback - token is', token);
+    callbacks: {
+        jwt: async ({ token, account, user }) => {
+            console.log("In jwt callback - token is", token);
 
-            if (token.accessToken){
-                const decodedToken = jwtDecode(token.accessToken as string);
-                console.log('In jwt callback - decodedToken is', decodedToken);
-
-                token.accessTokenExpires = (decodedToken as { exp: number })?.exp * 1000;  //Extract expiration time
-            }   
-
-            if(account && user){
+            // First sign-in (credentials, Google, or GitHub)
+            if (account && user) {
                 console.log(`In jwt callback - User is ${JSON.stringify(user)}`);
                 console.log(`In jwt callback - Account is ${JSON.stringify(account)}`);
 
-                return{
+                return {
                     ...token,
-                    accessToken : account.accessToken,
-                    refreshToken : account.refreshToken,
+                    accessToken: account.access_token,
+                    refreshToken: account.refresh_token,
+                    accessTokenExpires: account.expires_at
+                        ? account.expires_at * 1000
+                        : undefined,
+                    email: user.email,
+                    name: user.name,
+                    picture: user.image,
+                    provider: account.provider,
                     user,
-                }
+                };
             }
 
-            console.log("**** Access token expires on **** | 1722261456000 | new Date('2024-07-25T10:37:36.000Z')", 
-                token.accessTokenExpires, new Date(token.accessTokenExpires as number));
+            // Keep session stable when there is no custom refresh flow
+            if (!token.refreshToken || !token.accessTokenExpires) {
+                return token;
+            }
 
-                if(Date.now() < (token.accessTokenExpires as number)){
-                   console.log("**** returning previous token *****");  //it check the existing token time is expire not not with the current time 
+            if (Date.now() < (token.accessTokenExpires as number)) {
+                console.log("**** returning previous token *****");
+                return token;
+            }
 
-                   return token;
+            // Only attempt refresh for JWT-shaped access tokens from your own API
+            const accessToken = token.accessToken as string | undefined;
+            if (accessToken && accessToken.split(".").length === 3) {
+                try {
+                    const decodedToken = jwtDecode(accessToken);
+                    console.log("In jwt callback - decodedToken is", decodedToken);
+                } catch {
+                    return token;
                 }
 
-
                 console.log("**** Update refresh token [TOKEN ROTATION]*****");
+                return refreshAccessToken(token);
+            }
 
-
-
-            return refreshAccessToken(token);
-
+            return token;
         },
 
-        session : async ({ session, token })=> {
-            console.log('In session callback - session is', session);
-            console.log('In session callback - token is', token);
+        session: async ({ session, token }) => {
+            console.log("In session callback - session is", session);
+            console.log("In session callback - token is", token);
 
-          if(token){
-            session.accessToken = token.accessToken;
-            session.refreshToken = token.refreshToken;
-          }
-          return session;
-        }
+            if (token && session.user) {
+                session.user.email = (token.email as string) ?? session.user.email;
+                session.user.name = (token.name as string) ?? session.user.name;
+                session.user.image = (token.picture as string) ?? session.user.image;
+                session.accessToken = token.accessToken;
+                session.refreshToken = token.refreshToken;
+            }
+            return session;
+        },
     }
 });

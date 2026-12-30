@@ -1,5 +1,5 @@
 import './App.css'
-// import UserProfile from './messy/UserProfile'
+import UserProfile from './messy/UserProfile'
 // import Counter from './02-control-uncontrol/components/Counter'
 // import AutoFocusInput from './02-control-uncontrol/components/AutoFocusInput'
 // import FeedbackForm from './02-control-uncontrol/components/messy-form/FeedbackForm'
